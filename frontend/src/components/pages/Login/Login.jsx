@@ -122,7 +122,7 @@ const Login = ({ onLogin }) => {
                 fontWeight: 'bold',
               }}
             >
-              ⚠️ {error}
+              {error}
             </p>
           )}
 

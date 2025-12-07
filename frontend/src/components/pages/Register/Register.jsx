@@ -88,7 +88,7 @@ const Register = () => {
       }
 
       // Daca totul e OK:
-      alert("🎉 " + data.message);
+      alert(data.message);
       
       // Aici poti redirectiona utilizatorul catre Login
        window.location.href = '/login'; 
@@ -182,7 +182,7 @@ const Register = () => {
 
           {error && (
             <p style={{ color: '#ff6666', fontSize: '0.9rem', marginBottom: '10px', fontWeight: 'bold' }}>
-              ⚠️ {error}
+               {error}
             </p>
           )}
 
