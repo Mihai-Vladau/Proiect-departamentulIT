@@ -1,0 +1,28 @@
+.meme-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  width: 100%;
+  background-color: white;
+}
+
+.meme-full-img {
+  display: block;
+  max-width: 100%; /* Nu lasa imaginea sa fie mai lata decat ecranul */
+  height: auto;    /* Pastreaza proportiile */
+  max-width: 900px; /* Limita pentru desktop */
+  
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+/* --- MOBILE TWEAKS --- */
+@media (max-width: 768px) {
+  .meme-section {
+    padding: 30px 15px; /* Mai putin spatiu alb pe telefon */
+  }
+  
+  .meme-full-img {
+    width: 100%; /* Pe telefon ocupa toată latimea disponibila */
+  }
+}

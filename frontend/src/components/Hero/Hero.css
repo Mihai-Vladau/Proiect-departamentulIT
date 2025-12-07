@@ -1,0 +1,69 @@
+.hero-section {
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  width: 100%;
+  
+  /* Pastram calculul, dar imaginea va dicta inaltimea finala */
+  min-height: calc(100vh - 160px); 
+  flex: unset;
+}
+
+.hero-composition {
+  position: relative;
+  width: 100%;
+  max-width: 100%; 
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.layer-utensils { 
+  width: 100%; 
+  height: 100%; 
+  
+  object-fit: contain; 
+  /* Asta lasa loc suficient jos pentru banda rosie. */
+  max-height: 65vh; 
+}
+
+.layer-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  
+  /* Textul central */
+  width: 28%; 
+  max-width: 380px;
+  
+  height: auto;
+  z-index: 10;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 350px; 
+    height: auto;
+    padding: 20px;
+    overflow: hidden;
+  }
+  
+  .layer-utensils {
+    /* Pe mobil putem lasa 70% că acolo bannerul e mai mic */
+    max-height: 70vh;
+    object-fit: contain; 
+    
+    /* Zoom-ul de 15% pe mobil */
+    transform: scale(1.15); 
+  }
+
+  .layer-text {
+    /* Pe mobil textul e putin mai mare */
+    width: 45%; 
+    max-width: 300px;
+  }
+}

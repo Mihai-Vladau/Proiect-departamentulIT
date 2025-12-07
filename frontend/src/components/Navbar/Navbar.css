@@ -1,0 +1,128 @@
+.navbar {
+  background-color: #631e13;
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 1000;
+}
+
+/* Logo si Brand */
+.brand-container {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.brand-text {
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.text-desktop { display: inline; }
+.text-mobile { display: none; }
+.nav-logo-overlay {
+  height: 35px;
+  width: auto;
+  margin-left: 5px;
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  padding: 5px;
+}
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px auto;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* --- LINK-URI DESKTOP --- */
+.nav-links {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-link-item {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: background 0.2s;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.nav-link-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.nav-link-item.btn-bordered {
+  border: 1px solid white;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+  .navbar { padding: 0 20px; }
+  .hamburger { display: block; }
+  .text-desktop { display: none; }
+  .text-mobile { display: inline; font-size: 1.5rem; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 160px;
+    background-color: #551a10;
+    flex-direction: column;
+    padding: 0;
+    gap: 0;
+    box-shadow: -5px 10px 15px rgba(0,0,0,0.3);
+    border-bottom-left-radius: 15px;
+    z-index: 1001;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .nav-link-item {
+    width: 100% !important;
+    padding: 12px 0 !important;
+    margin: 0 !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    color: white !important;
+    text-decoration: none !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+  }
+
+  .nav-link-item:last-child {
+    border-bottom: none !important;
+  }
+
+  .nav-link-item:hover {
+    background-color: rgba(255,255,255,0.1) !important;
+    color: #ffcc00 !important;
+  }
+}

@@ -1,0 +1,56 @@
+.footer {
+  background-color: var(--brand-color);
+  color: white;
+  padding: 15px 0;
+  width: 100%;
+  
+  /* Flexbox pentru a centra continutul */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Distanta dintre scris si poza */
+}
+
+/* --- TEXTUL CONTACT --- */
+.footer-title {
+  margin: 0;
+  line-height: 1;
+  
+  /* Stiluri Desktop */
+  font-size: 1.1rem; 
+  font-weight: 700; /* Bold pe desktop */
+}
+
+/* --- POZA CU LOGO-URI --- */
+.icons {
+  height: 28px; 
+  width: auto;
+  object-fit: contain;
+  display: block;
+  cursor: pointer;
+}
+
+/*pt mobil */
+@media (max-width: 768px) {
+  .footer {
+    padding: 20px 0;
+  }
+
+  .footer-title {
+    /* Micsoram fontul pe mobil */
+    font-size: 0.95rem;
+    
+    /* Facem scrisul mai subtire pe mobil */
+    font-weight: 500; 
+  }
+
+  /* Putem micsora putin si iconitele ca sa fie proportionale */
+  .icons {
+    height: 24px;
+  }
+}

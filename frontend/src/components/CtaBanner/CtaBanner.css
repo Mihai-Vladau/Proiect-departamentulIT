@@ -1,0 +1,25 @@
+.cta-banner {
+  background-color: var(--brand-color);
+  color: white;
+  text-align: center;
+  padding: 25px;
+  
+  /* Stiluri implicite (Desktop) */
+  font-size: 1.1rem;
+  font-weight: 700; /* Gros pe desktop */
+  line-height: 1.5;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+  .cta-banner {
+    /* Micsoram fontul */
+    font-size: 0.95rem; 
+    
+    /* Facem scrisul mai subtire (500 sau 600 in loc de 700) */
+    font-weight: 500; 
+    
+    /* Reducem putin padding-ul sa nu ocupe prea mult loc */
+    padding: 20px 15px;
+  }
+}

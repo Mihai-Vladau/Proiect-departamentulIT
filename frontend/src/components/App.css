@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --brand-color: #68180D; 
+  --text-dark: #222;
+  --bg-white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0; padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+}
+
+.app-container {
+  display: flex; flex-direction: column; min-height: 100vh;
+}
+.main-content {
+  flex: 1; display: flex; flex-direction: column;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  background-color: var(--brand-color);
+  padding: 0 2%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  position: sticky; top: 0; z-index: 1000;
+}
+
+.brand-container {
+  display: flex; align-items: center; text-decoration: none; position: relative;
+}
+
+.brand-text {
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.nav-logo-overlay {
+  height: 37px;
+  width: auto;
+  margin-left: -10px;
+  margin-bottom: 5px;
+  z-index: 2;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.5));
+}
+
+/* Meniul din dreapta */
+.nav-links { display: flex; gap: 25px; align-items: center; }
+.nav-link { 
+  color: rgba(255, 255, 255, 0.9); text-decoration: none; 
+  font-weight: 600; transition: color 0.2s; 
+}
+.btn-login { border: 1px solid white; padding: 5px 20px; border-radius: 4px; }
+
+/* --- FOOTER --- */
+.footer {
+  background-color: var(--brand-color);
+  color: white;
+  padding: 20px 8%;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-title { font-size: 1.4rem; font-weight: 700; margin: 0; }
+.social-icons { font-size: 1.4rem; display: flex; gap: 20px; }
+
+@media (max-width: 768px) {
+  /* 1. Navbar mai mic */
+  .navbar {
+    padding: 0 15px; /* Mai putin spatiu lateral */
+    height: 60px;
+  }
+
+  /* 2. Micsoram scrisul ca sa incapa "Pimp Your Grill" */
+  .brand-text {
+    font-size: 1.1rem; /* Mult mai mic pe telefon */
+  }
+
+  /* 3. Micsoram si logo-ul IT */
+  .nav-logo-overlay {
+    height: 28px;
+    margin-left: -8px; /* Ajustam suprapunerea pentru dimensiunea noua */
+    margin-bottom: 3px;
+  }
+
+  /* 4. Ascundem sau micsoram link-urile din dreapta */
+  .nav-links {
+    gap: 10px;
+  }
+  .nav-link {
+    font-size: 0.75rem; /* Text mic pentru linkuri */
+  }
+  .btn-login {
+    padding: 4px 10px;
+  }
+
+  /* 5. Footer pe coloana */
+  .footer {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    text-align: center;
+  }
+}

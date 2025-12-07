@@ -1,0 +1,151 @@
+.login-page {
+  position: relative;
+  width: 100%;
+  /* Scadem Navbar-ul ca sa nu avem scroll */
+  min-height: calc(100vh - 70px); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  overflow: hidden;
+}
+
+/* --- FUNDALUL --- */
+.login-bg-wrapper {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1; /* Sta in spate */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Pastram stilul din Hero */
+  opacity: 0.6; /* Il facem putin mai sters ca sa iasa cardul in evidenta */
+}
+
+/* --- CARDUL MARO --- */
+.login-card {
+  position: relative;
+  z-index: 10; /* Sta deasupra fundalului */
+  background-color: var(--brand-color); /* Maroul brandului */
+  padding: 40px 50px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 450px; /* Latimea maxima a chenarului */
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3); /* Umbra eleganta */
+  color: white;
+}
+
+.login-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  line-height: 1.4;
+}
+
+/* --- FORMULARUL --- */
+.input-group {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5); /* Linie fina jos */
+  margin-bottom: 25px;
+  padding-bottom: 5px;
+}
+
+.input-icon {
+  font-size: 1.2rem;
+  margin-right: 15px;
+  opacity: 0.8;
+}
+
+.login-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 1rem;
+  width: 100%;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.login-input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* --- BUTONUL --- */
+.btn-submit {
+  background-color: #009933; /* Verdele din poza */
+  color: white;
+  border: none;
+  padding: 12px 0;
+  width: 100%;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 20px;
+  margin-bottom: 30px;
+  transition: background 0.3s;
+}
+
+.btn-submit:hover {
+  background-color: #007a29; /* Verde mai inchis la hover */
+}
+
+/* --- LINK-URI --- */
+.login-footer {
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.link-forgot {
+  color: white;
+  text-decoration: underline;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.no-account-text {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  margin-bottom: 25px;
+  padding-bottom: 5px;
+}
+
+.input-icon-img {
+  width: 24px;
+  height: 24px;
+  margin-right: 15px;
+  object-fit: contain;
+  opacity: 0.8;
+}
+
+.link-signup {
+  color: #4da6ff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.link-signup:hover { text-decoration: underline; }
+
+/* --- MOBILE --- */
+@media (max-width: 768px) {
+  .login-card {
+    width: 90%; /* Pe telefon ocupa aproape tot ecranul */
+    padding: 30px 20px;
+  }
+}

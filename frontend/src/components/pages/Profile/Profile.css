@@ -1,0 +1,540 @@
+/* Fundalul paginii */
+.profile-page {
+    min-height: calc(100vh - 60px);
+    background-color: #fff;
+    background-repeat: repeat;
+    background-size: 400px;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+/* Wrapper central pentru a tine totul aliniat */
+.profile-content-wrapper {
+    width: 90%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* --- PARTEA DE SUS (User + Buton) --- */
+.profile-top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Cardul cu datele utilizatorului */
+.user-info-card {
+    background-color: #8B2E18;
+    padding: 30px;
+    border-radius: 20px;
+    color: white;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Liniile de text (Name, Email...) */
+.info-group {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+    padding-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.info-group label {
+    margin-right: 10px;
+    font-weight: 300;
+}
+
+.info-group .info-value {
+    font-weight: bold;
+}
+
+/* Zona butonului (Dreapta) */
+.action-area {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+    min-width: 200px;
+    padding-top: 20px;
+}
+
+.btn-post-grill {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: background 0.3s;
+}
+
+.btn-post-grill:hover {
+    background-color: #218838;
+}
+
+/* --- PARTEA DE JOS (Gratare) --- */
+.my-grills-container {
+    background-color: #8B2E18;
+    border-radius: 20px;
+    padding: 30px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    min-height: 300px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.grills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* Cardul individual de gratar */
+.grill-card {
+    background-color: #e6e6e6;
+    border-radius: 10px;
+    overflow: hidden;
+    color: black;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.grill-card-header {
+    background-color: #d6d6d6;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.grill-image-container {
+    background-color: white;
+    padding: 0;
+}
+
+.grill-image-container img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .profile-top-section {
+        flex-direction: column;
+    }
+    
+    .user-info-card {
+        max-width: 100%;
+    }
+    
+    .action-area {
+        width: 100%;
+        justify-content: center;
+        padding-top: 0;
+    }
+    
+    .btn-post-grill {
+        width: 100%;
+    }
+}
+
+/* --- MODAL STYLES --- */
+
+/* Fundalul intunecat din spatele ferestrei */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Cutia ferestrei */
+.modal-content {
+    background-color: #8B2E18;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+/* Input-urile din modal */
+.modal-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+/* Butoanele din modal */
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-cancel {
+    background-color: #999;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-save {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-save:hover {
+    background-color: #218838;
+}
+
+.modal-textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+}
+
+.grill-card-footer {
+    background-color: #f4f4f4;
+    padding: 15px;
+    border-top: 1px solid #ddd;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+}
+
+.grill-description {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #333;
+    font-weight: 400;
+    line-height: 1.4;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* src/pages/Profile/Profile.css */
+
+/* --- VIEW MODAL STYLES (Popup detalii) --- */
+
+/* Cardul Principal Gri/Alb */
+.view-modal-card {
+    background-color: #e6e6e6;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 25px;
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+    color: #333;
+}
+
+/* Butonul X de inchidere */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #333;
+    font-weight: 300;
+}
+
+/* Layout Grid: Stanga (Poza) - Dreapta (Info) */
+.view-modal-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Coloana Stanga */
+.view-left {
+    flex: 1;
+    background-color: white;
+    padding: 10px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.view-left img {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* Coloana Dreapta */
+.view-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.view-title {
+    font-size: 1.8rem;
+    margin: 0;
+    font-weight: 800;
+}
+
+.view-pimp {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Counter Mici (Mockup) */
+.mici-counter {
+    background-color: #631e13;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: inline-block;
+    width: fit-content;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.mici-bar {
+    color: #cc3333;
+    margin-right: 5px;
+}
+
+/* Butoane Actiuni */
+.view-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    justify-content: flex-end;
+}
+
+.btn-edit-post {
+    background-color: #bfa05d;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-remove-post {
+    background-color: #cc3333;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Caseta de descriere scrollabila */
+.view-description-box {
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    padding-right: 10px;
+    scrollbar-width: thin;
+}
+
+/* Facem footer-ul cardului mic sa arate ca e clickabil */
+.clickable-footer {
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.clickable-footer:hover {
+    background-color: #e0e0e0;
+}
+
+.text-truncate {
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    max-width: 250px;
+}
+
+/* Responsive pentru mobil */
+@media (max-width: 768px) {
+    .view-modal-layout {
+        flex-direction: column;
+    }
+    .view-actions {
+        justify-content: space-between;
+        width: 100%;
+    }
+}
+
+/* Stiluri pentru modul de Editare in Popup */
+.edit-input-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 5px;
+    width: 100%;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.edit-textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+.btn-save-edit {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-cancel-edit {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.mici-counter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    width: fit-content;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+    margin-bottom: 15px;
+    user-select: none;
+    border: 2px solid transparent;
+}
+
+/* Efect la Hover */
+.mici-counter-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+/* Efect la Click */
+.mici-counter-btn:active {
+    transform: scale(0.95);
+}
+
+/* --- STILIZAREA IMAGINII (ICONITA) --- */
+.mici-img-custom {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+}
+
+/* Textul cu numarul */
+.mici-count-text {
+    line-height: 1;
+    margin-top: 2px;
+}
+
+.card-stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    width: 100%;
+}
+
+.pimp-name-bold {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+/* Badge-ul mic de pe card */
+.mici-badge-small {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.mic-icon-mini {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.2));
+}
+
+/* Ajustare footer pentru a permite flex-column */
+.grill-card-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
