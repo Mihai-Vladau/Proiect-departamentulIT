@@ -6,7 +6,6 @@ import bgImg from '../../../assets/utensils.png';
 import emailIcon from '../../../assets/mail.png';
 import lockIcon from '../../../assets/lock.png';
 
-// Primim functia onLogin din App.jsx
 const Login = ({ onLogin }) => {
   const navigate = useNavigate();
 
@@ -44,7 +43,6 @@ const Login = ({ onLogin }) => {
         throw new Error(data.message || 'Eroare la autentificare');
       }
 
-      // Trimitem si flag-ul rememberMe la App
       onLogin(data, rememberMe);
 
       alert('Bine ai revenit, ' + data.user.fullName + '!');
@@ -90,7 +88,6 @@ const Login = ({ onLogin }) => {
             />
           </div>
 
-          {/* Remember me */}
           <div
             style={{
               display: 'flex',

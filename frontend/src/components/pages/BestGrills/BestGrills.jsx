@@ -12,19 +12,28 @@ const BestGrills = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // --- MODAL state ---
   const [selectedGrill, setSelectedGrill] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState({ title: '', description: '' });
 
   const navigate = useNavigate();
 
-  // user-ul curent
-  const storedUser = localStorage.getItem('user');
-  const currentUser = storedUser ? JSON.parse(storedUser) : null;
+  const getStoredToken = () => {
+    return localStorage.getItem('token') || sessionStorage.getItem('token');
+  };
+
+  const getStoredUser = () => {
+    const localUser = localStorage.getItem('user');
+    const sessionUser = sessionStorage.getItem('user');
+    
+    if (localUser) return JSON.parse(localUser);
+    if (sessionUser) return JSON.parse(sessionUser);
+    return null;
+  };
+
+  const currentUser = getStoredUser();
   const currentUserId = currentUser?.id;
 
-  // helper ownership
   const isOwner = (grill) => {
     if (!currentUserId || !grill || !grill.owner) return false;
 
@@ -37,7 +46,6 @@ const BestGrills = () => {
     return false;
   };
 
-  // color mici
   const getMiciStyle = (count) => {
     const n = Number(count) || 0;
 
@@ -48,7 +56,6 @@ const BestGrills = () => {
     return { backgroundColor: '#631e13', color: 'white' };
   };
 
-  // fetch initial
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -76,9 +83,8 @@ const BestGrills = () => {
     fetchData();
   }, []);
 
-  // mici
   const handleToggleMici = async (grill) => {
-    const token = localStorage.getItem('token');
+    const token = getStoredToken();
     if (!token) {
       navigate('/login');
       return;
@@ -110,7 +116,6 @@ const BestGrills = () => {
     }
   };
 
-  // modal open
   const openModal = (grill) => {
     setSelectedGrill(grill);
     setIsEditing(false);
@@ -125,10 +130,9 @@ const BestGrills = () => {
     setIsEditing(false);
   };
 
-  // save edit
   const handleSaveEdit = async () => {
     if (!selectedGrill) return;
-    const token = localStorage.getItem('token');
+    const token = getStoredToken();
     if (!token) {
       navigate('/login');
       return;
@@ -157,12 +161,11 @@ const BestGrills = () => {
     }
   };
 
-  // delete post
   const handleRemovePost = async () => {
     if (!selectedGrill) return;
     if (!window.confirm('Sigur stergi acest gratar?')) return;
 
-    const token = localStorage.getItem('token');
+    const token = getStoredToken();
     if (!token) {
       navigate('/login');
       return;
@@ -186,7 +189,6 @@ const BestGrills = () => {
     }
   };
 
-  // search
   const filteredAllGrills = allGrills.filter((g) =>
     (g.title || '').toLowerCase().includes(search.toLowerCase())
   );
@@ -194,7 +196,6 @@ const BestGrills = () => {
   if (loading) return <div style={{ textAlign: 'center', padding: '50px' }}>Se incarca...</div>;
   if (error) return <div style={{ textAlign: 'center', padding: '50px', color: 'red' }}>{error}</div>;
 
-  // grill card
   const renderCard = (grill) => {
     const pimpName =
       typeof grill.owner === 'object' && grill.owner?.fullName
